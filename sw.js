@@ -1,6 +1,6 @@
 /* Guarda la app en el celular para que abra sin señal.
    Cada vez que hay internet busca la versión nueva; si no hay, usa la guardada. */
-const VERSION = 'av-2.7-1';
+const VERSION = 'av-3.5';
 const ARCHIVOS = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
