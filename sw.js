@@ -1,6 +1,6 @@
 /* Guarda la app en el celular para que abra sin señal.
    Cada vez que hay internet busca la versión nueva; si no hay, usa la guardada. */
-const VERSION = 'av-3.5';
+const VERSION = 'av-4.0';
 const ARCHIVOS = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -11,6 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;   // Google y YouTube van directo
+  if (/\/panel\//.test(new URL(r.url).pathname)) return;   // el panel del coach no se guarda en el celular
   const esPagina = r.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(r.url).pathname) || /config\.js$/.test(r.url);
   if (esPagina) {   // primero internet (para tener lo último), si no hay, lo guardado
     e.respondWith(fetch(r).then(res => {
